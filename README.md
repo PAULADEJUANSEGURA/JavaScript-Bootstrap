@@ -10,7 +10,7 @@ Repositorio con mis ejercicios y proyectos de **JavaScript** y **Bootstrap**.
 JavaScript-y-Bootsrap-Master-D/
 ├── 01-Bootstrap-AlgoDeRitmo/
 ├── JS-01-Fundamentos/
-├── JS-02-Estucturas-de-datos-1/
+├── JS-02-Estructuras-de-datos-1/
 ├── JS-03-Estructuras-de-datos-2/
 ├── JS-04-Estructuras-de-datos-3/
 ├── JS-05-Objetos-y-Utilidades-del-Lenguaje-1/
