@@ -25,7 +25,10 @@ JS-02-Estructuras-de-datos-1/
 
 1. Entrar en el enlace [HTML PREVIEW GITHUB-> https://htmlpreview.github.io/?](https://
 htmlpreview.github.io/?)
-2. Introducir en ese formulario de https://htmlpreview.github.io/? la URL de mi RESPOSITORIO donde está el index.html 
+2. Introducir en ese formulario de https://htmlpreview.github.io/? la URL de mi RESPOSITORIO donde está el index.html --> Es decir introducir la URL [https://github.com/PAULADEJUANSEGURA/JavaScript-Bootstrap/blob/master/JS-02-Estructuras-de-datos-1/index.html](https://github.com/PAULADEJUANSEGURA/JavaScript-Bootstrap/blob/master/JS-02-Estructuras-de-datos-1/index.html)
+
+3. Si te resulta complicado simplemente haz clic aquí para visualizar el [index.html](https://htmlpreview.github.io/?https://github.com/PAULADEJUANSEGURA/JavaScript-Bootstrap/blob/master/JS-02-Estructuras-de-datos-1/index.html). Y no te olvides de PULSAR `F12` o en tu Navegador Abrir la Consola en Herramientas para desarrolladores!
+
 
 ## Contenidos
 
