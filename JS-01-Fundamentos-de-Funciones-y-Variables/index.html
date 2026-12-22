@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es-es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Funciones en JavaScript</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="assets/js/script.js" defer></script>
+<style>
+:root{--bs-body-bg:#7ba6d2}
+
+.btn-primary{
+  --bs-btn-color:#fff;
+  --bs-btn-hover-color:#000;
+  --bs-btn-hover-bg:#ffc107;
+  --bs-btn-hover-border-color:#ffc107;
+  --bs-btn-active-color:#000;
+  --bs-btn-active-bg:#ffca2c;
+  --bs-btn-active-border-color:#ffc720;
+}
+.btn code{color:inherit}
+
+code.bt::before,code.bt::after{content:"`"}
+.code{background:#212529;color:#f8f9fa;border-radius:.5rem;padding:.75rem 1rem;margin-bottom:1rem}
+.code pre{margin:0;color:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.fence{color:#adb5bd;font-family:monospace}
+.out{background:#e9ecef;color:#212529;border-radius:.5rem;padding:.75rem 1rem}
+:not(.btn) > code.bt{
+  font-weight:700;
+  background:#fff;
+  color:#0a1f5c;
+  padding:.1em .35em;
+  border-radius:.25rem;
+}
+.dev{background:#202124;color:#e8eaed;border:1px solid #494c50;border-radius:.5rem;overflow:hidden;font:12px/1.5 Menlo,Consolas,monospace}
+.dev .tabs,.dev .tool{display:flex;gap:1rem;align-items:center;padding:0 .75rem;background:#292a2d;border-bottom:1px solid #494c50;color:#9aa0a6;white-space:nowrap;overflow:hidden;font-family:system-ui,sans-serif}
+.dev .tabs span{padding:.35rem 0;border-bottom:2px solid transparent}
+.dev .tabs .on{color:#e8eaed;border-color:#8ab4f8}
+.dev .tool{padding-top:.25rem;padding-bottom:.25rem}
+.dev .filter{flex:1;background:#202124;border:1px solid #494c50;border-radius:3px;padding:0 .5rem}
+.dev .logs{max-height:26rem;overflow:auto}
+.dev .row-log{display:flex;gap:1rem;justify-content:space-between;align-items:flex-start;padding:.15rem .75rem;border-bottom:1px solid #3c4043}
+.dev .msg{min-width:0;overflow-wrap:anywhere}
+.dev .src{color:#9aa0a6;text-decoration:underline;white-space:nowrap}
+.dev i{font-style:normal}
+.dev .st{color:#f28b54}.dev .nu{color:#9980ff}.dev .nl{color:#9aa0a6}.dev .ky{color:#7cacf8}
+.dev .prompt{color:#8ab4f8;padding:.15rem .75rem}
+.dev .cur{display:inline-block;width:1px;height:1em;background:#e8eaed;margin-left:.5rem;vertical-align:middle}
+</style>
+</head>
+<body>
+<main class="container py-4" style="max-width:900px">
+<h1>Funciones en JavaScript</h1>
+<p class="lead">Explicación del script con sus ejemplos y resultados.</p>
+<nav class="d-flex flex-wrap gap-2 mb-4">
+  <a class="btn btn-sm btn-primary" href="#declaracion">1. Declaración y llamada</a>
+  <a class="btn btn-sm btn-primary" href="#parametros">2. Funciones con parámetros</a>
+  <a class="btn btn-sm btn-primary" href="#retorno">3. Valores de retorno</a>
+  <a class="btn btn-sm btn-primary" href="#flecha">4. Funciones flecha</a>
+  <a class="btn btn-sm btn-primary" href="#ambito">5. Ámbito de las variables</a>
+  <a class="btn btn-sm btn-primary" href="#recursividad">6. Recursividad</a>
+  <a class="btn btn-sm btn-primary" href="#predefinidas">7. Funciones predefinidas</a>
+</nav>
+
+<section id="declaracion" class="card mb-4"><div class="card-body">
+  <h2 class="h4">1. Declaración y llamada de una función</h2>
+  <p>Una función es un bloque de código reutilizable que se ejecuta solo cuando es invocado (llamado). En este ejemplo se declara con la palabra clave <code class="bt">function</code> y luego se ejecuta con <code class="bt">saludar()</code>.</p>
+  <div class="code"><div class="fence">```javascript</div><pre><code>// ==========================================
+// 1. Declaración y llamada de una función
+// (Reconstruido a partir de la salida de consola de las capturas)
+// ==========================================
+console.log("***** 1. Declaración y llamada de una función *****");
+
+function saludar() {
+    console.log("¡Hola! Bienvenid@ a la clase de JavaScript");
+}
+
+saludar();</code></pre><div class="fence">```</div></div>
+  <div class="dev">
+    <div class="tabs"><span>Elements</span><span class="on">Console</span><span>Sources</span><span>Network</span></div>
+    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default levels ▾</span></div>
+    <div class="logs">
+      <div class="row-log"><div class="msg">***** 1. Declaración y llamada de una función *****</div><span class="src">script.js:5</span></div>
+      <div class="row-log"><div class="msg">¡Hola! Bienvenid@ a la clase de JavaScript</div><span class="src">script.js:8</span></div>
+      <div class="prompt">›<span class="cur"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="parametros" class="card mb-4"><div class="card-body">
+  <h2 class="h4">2. Funciones con parámetros</h2>
+  <p>Los parámetros permiten pasar datos de entrada a una función. El orden en el que se envían los argumentos importa, y JavaScript no lanza un error si se pasan menos o más parámetros de los definidos (los faltantes valen <code class="bt">undefined</code> y los sobrantes se ignoran).</p>
+  <div class="code"><div class="fence">```javascript</div><pre><code>// ==========================================
+// 2. Funciones con parámetros
+// ==========================================
+console.log("");
+console.log("******** 2. Funciones con parámetros *****");
+/* Definición de la función con parámetros que suma dos números
+ y muestra el resultado en consola */
+
+function sumar(a, b) {
+    let suma = a + b;
+    console.log(`La suma de ${a} y ${b} es ${suma}`);
+}
+// Llamada a la función con argumentos sumar(a, b) 
+sumar(5, 5);
+sumar(3, 7);
+sumar(19, 21);
+
+// Orden de los parámetros
+function presentar(nombre, edad) {
+    console.log(`Hola, me llamo ${nombre} y tengo ${edad} años.`);
+}
+
+presentar("Julián", 44);
+
+
+//Pasar los parámetros en orden inverso puede llevar a resultados inesperados.
+presentar(44, "Julián");
+presentar("Paula", 39);
+
+// Pasar menos parámetros o más parámetros
+function restar(a, b) {
+    console.log("Resultado:", a - b);
+}
+
+// Aquí se pasa solo un parámetro, el segundo será undefined, lo que genera NaN (Not a Number)
+restar(10);        // Resultado: NaN
+
+// Aquí se pasan tres parámetros, pero la función solo utiliza los dos primeros
+restar(10, 5, 6);  // Resultado: 5</code></pre><div class="fence">```</div></div>
+  <div class="dev">
+    <div class="tabs"><span>Elements</span><span class="on">Console</span><span>Sources</span><span>Network</span></div>
+    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default levels ▾</span></div>
+    <div class="logs">
+      <div class="row-log"><div class="msg">******** 2. Funciones con parámetros *****</div><span class="src">script.js:18</span></div>
+      <div class="row-log"><div class="msg">La suma de 5 y 5 es 10</div><span class="src">script.js:24</span></div>
+      <div class="row-log"><div class="msg">La suma de 3 y 7 es 10</div><span class="src">script.js:24</span></div>
+      <div class="row-log"><div class="msg">La suma de 19 y 21 es 40</div><span class="src">script.js:24</span></div>
+      <div class="row-log"><div class="msg">Hola, me llamo Julián y tengo 44 años.</div><span class="src">script.js:33</span></div>
+      <div class="row-log"><div class="msg">Hola, me llamo 44 y tengo Julián años.</div><span class="src">script.js:33</span></div>
+      <div class="row-log"><div class="msg">Hola, me llamo Paula y tengo 39 años.</div><span class="src">script.js:33</span></div>
+      <div class="row-log"><div class="msg">Resultado: <i class="nu">NaN</i></div><span class="src">script.js:45</span></div>
+      <div class="row-log"><div class="msg">Resultado: <i class="nu">5</i></div><span class="src">script.js:45</span></div>
+      <div class="prompt">›<span class="cur"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="retorno" class="card mb-4"><div class="card-body">
+  <h2 class="h4">3. Valores de retorno</h2>
+  <p>Cuando una función no incluye una sentencia <code class="bt">return</code>, su valor de retorno por defecto es <code class="bt">undefined</code>. Esto es útil cuando la función solo realiza una acción (como imprimir un mensaje) y no necesita devolver un dato.</p>
+  <div class="code"><div class="fence">```javascript</div><pre><code>// ==========================================
+// 3. Valores de retorno
+// (Reconstruido a partir de la salida de consola de las capturas)
+// ==========================================
+console.log("");
+console.log("***** 3. Valores de retorno *****");
+
+function sinRetorno() {
+    console.log("Esta función no devuelve nada");
+}
+
+let resultadoSinRetorno = sinRetorno();
+console.log("Resultado de la funcion:", resultadoSinRetorno);</code></pre><div class="fence">```</div></div>
+  <div class="dev">
+    <div class="tabs"><span>Elements</span><span class="on">Console</span><span>Sources</span><span>Network</span></div>
+    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default levels ▾</span></div>
+    <div class="logs">
+      <div class="row-log"><div class="msg">***** 3. Valores de retorno *****</div><span class="src">script.js:60</span></div>
+      <div class="row-log"><div class="msg">Esta función no devuelve nada</div><span class="src">script.js:63</span></div>
+      <div class="row-log"><div class="msg">Resultado de la funcion: <i class="nl">undefined</i></div><span class="src">script.js:67</span></div>
+      <div class="prompt">›<span class="cur"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="flecha" class="card mb-4"><div class="card-body">
+  <h2 class="h4">4. Funciones flecha (arrow functions)</h2>
+  <p>Son una sintaxis más concisa para escribir funciones en ES6+. Si el cuerpo tiene una sola instrucción, pueden omitir las llaves y el <code class="bt">return</code> explícito. Si tienen solo un parámetro, los paréntesis también son opcionales.</p>
+  <div class="code"><div class="fence">```javascript</div><pre><code>// ==========================================
+// 4. Funciones flecha (arrow functions)
+// ==========================================
+console.log("");
+console.log("***** 4. Funciones flecha *****");
+
+// Forma tradicional
+function cuadradoTradicional(numLado) {
+    return numLado * numLado;
+}
+console.log(cuadradoTradicional(5)); // 25
+
+// Arrow function
+const cuadradoFlecha = (numLado) =&gt; numLado * numLado;
+console.log(cuadradoFlecha(6));      // 36
+
+// Sin parámetros
+const saludarSimple = () =&gt; console.log("Hola desde la función sin parámetros");
+saludarSimple();
+
+// Con solo un parámetro
+const saludarNombre = nombre =&gt; console.log(`Hola, ${nombre} Bienvenid@ desde la función flecha`);
+saludarNombre("Elena");
+saludarNombre("Paula");
+
+// Con más de una instrucción
+const calcularAreaRectangulo = (base, altura) =&gt; {
+    let area = base * altura;
+    return area;
+};
+
+console.log("Area:", calcularAreaRectangulo(5, 3));</code></pre><div class="fence">```</div></div>
+  <div class="dev">
+    <div class="tabs"><span>Elements</span><span class="on">Console</span><span>Sources</span><span>Network</span></div>
+    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default levels ▾</span></div>
+    <div class="logs">
+      <div class="row-log"><div class="msg">***** 4. Funciones flecha *****</div><span class="src">script.js:74</span></div>
+      <div class="row-log"><div class="msg"><i class="nu">25</i></div><span class="src">script.js:80</span></div>
+      <div class="row-log"><div class="msg"><i class="nu">36</i></div><span class="src">script.js:84</span></div>
+      <div class="row-log"><div class="msg">Hola desde la función sin parámetros</div><span class="src">script.js:87</span></div>
+      <div class="row-log"><div class="msg">Hola, Elena Bienvenid@ desde la función flecha</div><span class="src">script.js:91</span></div>
+      <div class="row-log"><div class="msg">Hola, Paula Bienvenid@ desde la función flecha</div><span class="src">script.js:91</span></div>
+      <div class="row-log"><div class="msg">Area: <i class="nu">15</i></div><span class="src">script.js:101</span></div>
+      <div class="prompt">›<span class="cur"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="ambito" class="card mb-4"><div class="card-body">
+  <h2 class="h4">5. Ámbito o alcance de las variables (Scope)</h2>
+  <p>El ámbito determina en qué parte del código es accesible una variable: las <strong>globales</strong> se declaran fuera de cualquier función y son visibles en todas partes; las <strong>locales</strong> solo existen dentro de la función donde fueron declaradas.</p>
+  <div class="code"><div class="fence">```javascript</div><pre><code>// ==========================================
+// 5. Ámbito o alcance de las variables
+// ==========================================
+console.log("");
+console.log("***** 5. Ámbito o alcance de las variables *****");
+
+/*
+El ámbito define dónde existe una variable y dónde no.
+- Variables globales: declaradas fuera de cualquier función.
+- Variables locales: declaradas dentro de una función.
+*/
+// Variable global declarada fuera de cualquier función
+// Accesible desde cualquier parte del código
+let mensajeGlobal = "Soy una variable global";
+
+function mostrarMensajes() {
+    // Variable local declarada dentro de la función
+    let mensajeLocal = "Soy una variable local";
+    // Ambas variables son accesibles dentro de la función y se pueden imprimir en consola
+    console.log(mensajeGlobal);
+    console.log(mensajeLocal);
+}
+// Llamada a la función para mostrar los mensajes
+mostrarMensajes();
+// Aquí mostramos que la variable global sigue siendo accesible fuera y dentro de la función
+// console.log(mensajeGlobal); // Esto funciona, ya que es global
+
+/*
+ El problema surgiría si intentamos acceder 
+ a la variable local fuera de su función,
+ lo que generaría un error de referencia.
+ Por ejemplo, si intentamos hacer lo siguiente:
+ // console.log(mensajeLocal); // Error: no está definida como global. 
+ Solo existe dentro de la función mostrarMensajes().
+ Ahí es donde ha sido declarada y su ámbito es local a esa función.
+ Ahí es donde se la puede usar, y fuera de ella no existe.
+*/</code></pre><div class="fence">```</div></div>
+  <div class="dev">
+    <div class="tabs"><span>Elements</span><span class="on">Console</span><span>Sources</span><span>Network</span></div>
+    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default levels ▾</span></div>
+    <div class="logs">
+      <div class="row-log"><div class="msg">***** 5. Ámbito o alcance de las variables *****</div><span class="src">script.js:108</span></div>
+      <div class="row-log"><div class="msg">Soy una variable global</div><span class="src">script.js:120</span></div>
+      <div class="row-log"><div class="msg">Soy una variable local</div><span class="src">script.js:121</span></div>
+      <div class="prompt">›<span class="cur"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="recursividad" class="card mb-4"><div class="card-body">
+  <h2 class="h4">6. Recursividad</h2>
+  <p>Una función recursiva es aquella que se llama a sí misma hasta alcanzar un <strong>caso base</strong> que detiene el ciclo.</p>
+  <p> (Aquí <code class="bt">n === 0</code>). Sin el caso base, provocaría un desbordamiento de pila (stack overflow).</p>
+
+   <div class="code"><div class="fence">```javascript</div><pre><code>
+// ==========================================
+// 6. Recursividad
+// ==========================================
+console.log("");
+console.log("********* 6. Recursividad *****");
+
+/*
+Ejemplo: calcular el factorial de un número.
+El factorial de 5 es: 5 * 4 * 3 * 2 * 1 = 120
+La notación matemática es: 5! y su resultado es 120
+*/
+
+function factorial(n) {
+    console.log(`Calculando factorial de ${n}`);
+    if (n === 0) {
+        console.log("Caso base alcanzado: factorial(0) = 1");
+        return 1; // Caso base (detiene la recursión)
+    } else {
+        let resultado = n * factorial(n - 1);
+        console.log(`Resultado parcial de factorial(${n}) = ${resultado}`);
+        return resultado;
+    }
+}
+
+console.log("Resultado final del Factorial de 5:", factorial(5));
+console.log("Resultado final del Factorial de 9:", factorial(9));</code></pre>
+</div>
+  <h3 class="h5 mt-4 mb-2">Cálculo del factorial mediante recursividad</h3>
+  <p>El factorial de un número entero no negativo consiste en multiplicar ese número por todos los números enteros positivos anteriores hasta llegar a 1.</p>
+
+  <div class="out mb-3">
+    <strong>Ejemplo:</strong> 5! = 5 × 4 × 3 × 2 × 1 = 120. 
+    <p>Por definición, el factorial de 0 es 1 (<code class="bt">0! = 1</code>).</p>
+  </div>
+
+  <h4 class="h6 fw-bold mt-4">1. ¿Qué es la recursividad?</h4>
+  <p>La recursividad es una técnica de programación en la que una función se llama a sí misma para resolver un problema dividiéndolo en problemas más pequeños. En este caso, la función <code class="bt">factorial</code> recibe un número <code class="bt">n</code> y vuelve a ejecutarse restando una unidad en cada llamada.</p>
+
+  <h4 class="h6 fw-bold mt-4">2. El caso base</h4>
+  <p>El caso base es la condición que permite detener las llamadas recursivas. Cuando el valor de <code class="bt">n</code> llega a cero, la función devuelve 1, ya que matemáticamente el factorial de cero es igual a uno.</p>
+
+  <div class="code"><div class="fence">```javascript</div><pre><code>
+    if (n === 0) {
+        console.log("Caso base alcanzado: factorial(0) = 1");
+        return 1; // Caso base (detiene la recursión)
+}</code></pre><div class="fence">```</div></div>
+
+  <p>Sin esta condición de parada, la función seguiría llamándose indefinidamente hasta provocar un desbordamiento de la pila de ejecución (Stack Overflow).</p>
+
+  <h4 class="h6 fw-bold mt-4">3. La llamada recursiva</h4>
+  <p>Cuando <code class="bt">n</code> no es cero, la función multiplica el número actual por el resultado de volver a llamar a <code class="bt">factorial</code>, pasando como argumento el número anterior (<code class="bt">n - 1</code>).</p>
+
+  <div class="code"><div class="fence">```javascript</div><pre><code>
+       else {
+        let resultado = n * factorial(n - 1);
+        console.log(`Resultado parcial de factorial(${n}) = ${resultado}`);
+        return resultado;
+       }  
+  </code></pre><div class="fence">```</div></div>
+
+  <p>Por ejemplo, al calcular <code class="bt">factorial(5)</code>, se producen las siguientes llamadas recursivas:</p>
+
+  <div class="code"><div class="fence">```text</div><pre><code>factorial(5)
+    5 * factorial(4)
+        4 * factorial(3)
+            3 * factorial(2)
+                2 * factorial(1)
+                    1 * factorial(0)</code></pre><div class="fence">```</div></div>
+
+  <h4 class="h6 fw-bold mt-4">4. Las dos fases de la recursividad</h4>
+  <p>El cálculo se desarrolla en dos fases. En primer lugar, la <strong>fase de bajada</strong>, durante la cual las funciones se llaman unas a otras hasta alcanzar el caso base (<code class="bt">factorial(0)</code>).</p>
+  <p>A continuación comienza la <strong>fase de subida</strong>: las funciones empiezan a devolver sus resultados y se realizan las multiplicaciones que habían quedado pendientes.</p>
+
+  <div class="table-responsive mb-3">
+  <table class="table table-bordered table-striped table-hover table-sm text-center align-middle mb-0" style="border-radius: .5rem; --bs-table-hover-bg:  rgb(214, 199, 123, 0.6); overflow: hidden;">
+    <thead class="table-dark">
+      <tr>
+        <th class="py-2">Llamada</th>
+        <th class="py-2">Operación</th>
+        <th class="py-2">Resultado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code class="bt">factorial(0)</code></td>
+        <td>Devuelve 1</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td><code class="bt">factorial(1)</code></td>
+        <td>1 × 1</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td><code class="bt">factorial(2)</code></td>
+        <td>2 × 1</td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td><code class="bt">factorial(3)</code></td>
+        <td>3 × 2</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <td><code class="bt">factorial(4)</code></td>
+        <td>4 × 6</td>
+        <td>24</td>
+      </tr>
+      <tr class="fw-bold table-dark table-hover" style="--bs-table-hover-bg: #144697;">
+        <td><code class="bt">factorial(5)</code></td>
+        <td class="text-white">5 × 24</td>
+        <td class="text-white">120</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+  <h4 class="h6 fw-bold mt-4">5. El papel de return y console.log</h4>
+  <p>La instrucción <code class="bt">return</code> devuelve un valor y finaliza la ejecución de la llamada actual de la función. En este ejercicio, primero devuelve 1 al alcanzar el caso base y posteriormente devuelve los resultados parciales de cada multiplicación.</p>
+  <p>Por otro lado, <code class="bt">console.log()</code> permite visualizar los mensajes en la consola del navegador. Así podemos observar cómo se realizan las llamadas recursivas y cómo se van obteniendo los resultados durante la fase de subida.</p>
+
+  <div class="out mb-4">
+    <strong>Conclusión:</strong> La función <code class="bt">factorial</code> no realiza todas las multiplicaciones directamente. Divide el problema en llamadas cada vez más pequeñas hasta alcanzar el caso base. Después, recupera los resultados mediante <code class="bt">return</code> y resuelve las multiplicaciones pendientes. Esta es la esencia de la recursividad.
+  </div>
+
+  <div class="code"><div class="fence">```javascript</div><pre><code>// ==========================================
+// 6. Recursividad
+// ==========================================
+console.log("");
+console.log("********* 6. Recursividad *****");
+
+/*
+Ejemplo: calcular el factorial de un número.
+El factorial de 5 es: 5 * 4 * 3 * 2 * 1 = 120
+La notación matemática es: 5! y su resultado es 120
+*/
+
+function factorial(n) {
+    console.log(`Calculando factorial de ${n}`);
+    if (n === 0) {
+        console.log("Caso base alcanzado: factorial(0) = 1");
+        return 1; // Caso base (detiene la recursión)
+    } else {
+        let resultado = n * factorial(n - 1);
+        console.log(`Resultado parcial de factorial(${n}) = ${resultado}`);
+        return resultado;
+    }
+}
+
+console.log("Resultado final del Factorial de 5:", factorial(5));
+</code></pre><div class="fence">```</div></div>
+  <div class="dev">
+    <div class="tabs"><span>Elements</span><span class="on">Console</span><span>Sources</span><span>Network</span></div>
+    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default levels ▾</span></div>
+    <div class="logs">
+      <div class="row-log"><div class="msg">********* 6. Recursividad *****</div><span class="src">script.js:132</span></div>
+      <div class="row-log"><div class="msg">Calculando factorial de 5</div><span class="src">script.js:140</span></div>
+      <div class="row-log"><div class="msg">Calculando factorial de 4</div><span class="src">script.js:140</span></div>
+      <div class="row-log"><div class="msg">Calculando factorial de 3</div><span class="src">script.js:140</span></div>
+      <div class="row-log"><div class="msg">Calculando factorial de 2</div><span class="src">script.js:140</span></div>
+      <div class="row-log"><div class="msg">Calculando factorial de 1</div><span class="src">script.js:140</span></div>
+      <div class="row-log"><div class="msg">Calculando factorial de 0</div><span class="src">script.js:140</span></div>
+      <div class="row-log"><div class="msg">Caso base alcanzado: factorial(0) = 1</div><span class="src">script.js:142</span></div>
+      <div class="row-log"><div class="msg">Resultado parcial de factorial(1) = 1</div><span class="src">script.js:146</span></div>
+      <div class="row-log"><div class="msg">Resultado parcial de factorial(2) = 2</div><span class="src">script.js:146</span></div>
+      <div class="row-log"><div class="msg">Resultado parcial de factorial(3) = 6</div><span class="src">script.js:146</span></div>
+      <div class="row-log"><div class="msg">Resultado parcial de factorial(4) = 24</div><span class="src">script.js:146</span></div>
+      <div class="row-log"><div class="msg">Resultado parcial de factorial(5) = 120</div><span class="src">script.js:146</span></div>
+      <div class="row-log"><div class="msg">Resultado final del Factorial de 5: <i class="nu">120</i></div><span class="src">script.js:151</span></div>
+      <div class="prompt">›<span class="cur"></span></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="predefinidas" class="card mb-4"><div class="card-body">
+  <h2 class="h4">7. Funciones predefinidas de JavaScript</h2>
+  <p>JavaScript incluye métodos integrados para trabajar con distintos tipos de datos, como cadenas de texto (<code class="bt">length</code>, <code class="bt">toUpperCase()</code>, <code class="bt">toLowerCase()</code>) y números mediante el objeto <code class="bt">Math</code> (<code class="bt">round</code>, <code class="bt">floor</code>, <code class="bt">ceil</code>).</p>
+  <div class="code"><div class="fence">```javascript</div><pre><code>// ==========================================
+// 7. Funciones predefinidas de JavaScript
+// ==========================================
+console.log("");
+console.log("***** 7. Funciones predefinidas *****");
+
+// Funciones de texto
+let texto = "JavaScript";
+console.log("Longitud del texto:", texto.length);
+console.log("En mayúsculas:", texto.toUpperCase());
+console.log("En minúsculas:", texto.toLowerCase());
+
+// Funciones numéricas
+let numero = 4.7;
+console.log("Redondeo normal:", Math.round(numero));
+console.log("Redondeo hacia abajo:", Math.floor(numero));
+console.log("Redondeo hacia arriba:", Math.ceil(numero));</code></pre><div class="fence">```</div></div>
+  <div class="dev">
+    <div class="tabs"><span>Elements</span><span class="on">Console</span><span>Sources</span><span>Network</span></div>
+    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default levels ▾</span></div>
+    <div class="logs">
+      <div class="row-log"><div class="msg">***** 7. Funciones predefinidas *****</div><span class="src">script.js:159</span></div>
+      <div class="row-log"><div class="msg">Longitud del texto: <i class="nu">10</i></div><span class="src">script.js:163</span></div>
+      <div class="row-log"><div class="msg">En mayúsculas: JAVASCRIPT</div><span class="src">script.js:164</span></div>
+      <div class="row-log"><div class="msg">En minúsculas: javascript</div><span class="src">script.js:165</span></div>
+      <div class="row-log"><div class="msg">Redondeo normal: <i class="nu">5</i></div><span class="src">script.js:169</span></div>
+      <div class="row-log"><div class="msg">Redondeo hacia abajo: <i class="nu">4</i></div><span class="src">script.js:170</span></div>
+      <div class="row-log"><div class="msg">Redondeo hacia arriba: <i class="nu">5</i></div><span class="src">script.js:171</span></div>
+      <div class="prompt">›<span class="cur"></span></div>
+    </div>
+  </div>
+</div></section>
+
+</main>
+</body>
+</html>
