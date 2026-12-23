@@ -209,7 +209,5 @@ console.log(empreadoIT.nombre);
 // 2.4. REDUCE()
 // ==========================
 
-/* El método reduce() recorre 
-
-
+/*
 */
