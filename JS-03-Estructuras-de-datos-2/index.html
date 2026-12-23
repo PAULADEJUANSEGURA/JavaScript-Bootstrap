@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="es-es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Métodos avanzados de arrays en JavaScript</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" defer
+        crossorigin="anonymous"></script>
+    <script src="assets/js/script.js" defer></script>
+    <style>
+        :root {
+            --bs-body-bg: #7ba6d2
+        }
+
+        .btn-primary {
+            --bs-btn-color: #fff;
+            --bs-btn-hover-color: #000;
+            --bs-btn-hover-bg: #ffc107;
+            --bs-btn-hover-border-color: #ffc107;
+            --bs-btn-active-color: #000;
+            --bs-btn-active-bg: #ffca2c;
+            --bs-btn-active-border-color: #ffc720;
+        }
+
+        .btn code {
+            color: inherit
+        }
+
+        code.bt::before,
+        code.bt::after {
+            content: "`"
+        }
+
+        .code {
+            background: #212529;
+            color: #f8f9fa;
+            border-radius: .5rem;
+            padding: .75rem 1rem;
+            margin-bottom: 1rem
+        }
+
+        .code pre {
+            margin: 0;
+            color: inherit
+        }
+
+        .fence {
+            color: #adb5bd;
+            font-family: monospace
+        }
+
+        .out {
+            background: #e9ecef;
+            color: #212529;
+            border-radius: .5rem;
+            padding: .75rem 1rem
+        }
+
+        :not(.btn)>code.bt {
+            font-weight: 700;
+            background: #fff;
+            color: #0a1f5c;
+            padding: .1em .35em;
+            border-radius: .25rem;
+        }
+
+        .dev {
+            background: #202124;
+            color: #e8eaed;
+            border: 1px solid #494c50;
+            border-radius: .5rem;
+            overflow: hidden;
+            font: 12px/1.5 Menlo, Consolas, monospace
+        }
+
+        .dev .tabs,
+        .dev .tool {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            padding: 0 .75rem;
+            background: #292a2d;
+            border-bottom: 1px solid #494c50;
+            color: #9aa0a6;
+            white-space: nowrap;
+            overflow: hidden;
+            font-family: system-ui, sans-serif
+        }
+
+        .dev .tabs span {
+            padding: .35rem 0;
+            border-bottom: 2px solid transparent
+        }
+
+        .dev .tabs .on {
+            color: #e8eaed;
+            border-color: #8ab4f8
+        }
+
+        .dev .tool {
+            padding-top: .25rem;
+            padding-bottom: .25rem
+        }
+
+        .dev .filter {
+            flex: 1;
+            background: #202124;
+            border: 1px solid #494c50;
+            border-radius: 3px;
+            padding: 0 .5rem
+        }
+
+        .dev .logs {
+            max-height: 26rem;
+            overflow: auto
+        }
+
+        .dev .row-log {
+            display: flex;
+            gap: 1rem;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: .15rem .75rem;
+            border-bottom: 1px solid #3c4043
+        }
+
+        .dev .msg {
+            min-width: 0;
+            overflow-wrap: anywhere
+        }
+
+        .dev .src {
+            color: #9aa0a6;
+            text-decoration: underline;
+            white-space: nowrap
+        }
+
+        .dev i {
+            font-style: normal
+        }
+
+        .dev .st {
+            color: #f28b54
+        }
+
+        .dev .nu {
+            color: #9980ff
+        }
+
+        .dev .nl {
+            color: #9aa0a6
+        }
+
+        .dev .ky {
+            color: #7cacf8
+        }
+
+        .dev summary {
+            cursor: pointer
+        }
+
+        .dev .kids {
+            padding-left: 1.25rem
+        }
+
+        .dev .leaf {
+            padding-left: .9rem
+        }
+
+        .dev .row-log>.msg>.leaf {
+            padding: 0
+        }
+
+        .dev .prompt {
+            color: #8ab4f8;
+            padding: .15rem .75rem
+        }
+
+        .dev .cur {
+            display: inline-block;
+            width: 1px;
+            height: 1em;
+            background: #e8eaed;
+            margin-left: .5rem;
+            vertical-align: middle
+        }
+
+        .code pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container py-4" style="max-width:900px">
+        <h1>Estructuras de datos 2: Recorrer arrays y métodos avanzados</h1>
+        <p class="lead">Explicación del script de Paula de Juan Segura con sus ejemplos y resultados.</p>
+        <nav class="d-flex flex-wrap gap-2 mb-4"><a class="btn btn-sm btn-primary" href="#recorrer">1. Recorrer
+                arrays</a><a class="btn btn-sm btn-primary" href="#for">2. Bucle <code class="bt">for</code>
+                clásico</a><a class="btn btn-sm btn-primary" href="#while">3. Bucle <code class="bt">while</code></a><a
+                class="btn btn-sm btn-primary" href="#for-of">4. Bucle <code class="bt">for...of</code></a><a
+                class="btn btn-sm btn-primary" href="#foreach">5. Método <code class="bt">forEach()</code></a><a
+                class="btn btn-sm btn-primary" href="#avanzados">6. Métodos avanzados de arrays</a><a
+                class="btn btn-sm btn-primary" href="#map">7. <code class="bt">map()</code>: transformar</a><a
+                class="btn btn-sm btn-primary" href="#map-objetos">8. <code class="bt">map()</code> con objetos</a><a
+                class="btn btn-sm btn-primary" href="#filter">9. <code class="bt">filter()</code>: filtrar</a><a
+                class="btn btn-sm btn-primary" href="#filter-objetos">10. <code class="bt">filter()</code> con
+                objetos</a><a class="btn btn-sm btn-primary" href="#find">11. <code class="bt">find()</code>:
+                buscar</a><a class="btn btn-sm btn-primary" href="#encadenar">12. Encadenar métodos</a><a
+                class="btn btn-sm btn-primary" href="#demo">13. Pruébalo: JavaScript dentro del HTML</a></nav>
+        <section id="recorrer" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">1. Recorrer arrays</h2>
+                <p>Recorrer un array es pasar por sus elementos uno a uno. Hay cuatro formas habituales: <code
+                        class="bt">for</code> clásico, <code class="bt">while</code>, <code class="bt">for...of</code> y
+                    <code class="bt">forEach()</code>.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Forma</th>
+                                <th>¿Da el índice?</th>
+                                <th>Cuándo usarla</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="bt">for</code></td>
+                                <td>Sí</td>
+                                <td>Cuando necesitas controlar el índice</td>
+                            </tr>
+                            <tr>
+                                <td><code class="bt">while</code></td>
+                                <td>Sí, con un contador propio</td>
+                                <td>Cuando no sabes cuántas veces vas a repetir</td>
+                            </tr>
+                            <tr>
+                                <td><code class="bt">for...of</code></td>
+                                <td>No</td>
+                                <td>Cuando solo necesitas el valor</td>
+                            </tr>
+                            <tr>
+                                <td><code class="bt">forEach()</code></td>
+                                <td>Sí (segundo parámetro)</td>
+                                <td>Para ejecutar una función con cada elemento</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>Los ejemplos usan este array:</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code> const ciudades = [&quot;Madrid&quot;, &quot;Barcelona&quot;, &quot;Valencia&quot;, &quot;Sevilla&quot;, &quot;Zaragoza&quot;];</code></pre>
+                    <div class="fence">```</div>
+                </div>
+            </div>
+        </section>
+        <section id="for" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">2. Bucle <code class="bt">for</code> clásico</h2>
+                <p>Tiene tres partes: inicio (<code class="bt">let i = 0</code>), condición (<code
+                        class="bt">i &lt; ciudades.length</code>) y actualización (<code class="bt">i++</code>). Da
+                    control total sobre el índice.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code> // Bucle for clásico
+ for (let i = 0; i &lt; ciudades.length; i++) {
+     console.log(`Índice: ${i}, Ciudad: ${ciudades[i]}`);
+    }</code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 0, Ciudad:
+                                    Madrid</span></div><span class="src">script.js:35</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 1, Ciudad:
+                                    Barcelona</span></div><span class="src">script.js:35</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 2, Ciudad:
+                                    Valencia</span></div><span class="src">script.js:35</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 3, Ciudad:
+                                    Sevilla</span></div><span class="src">script.js:35</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 4, Ciudad:
+                                    Zaragoza</span></div><span class="src">script.js:35</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="while" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">3. Bucle <code class="bt">while</code></h2>
+                <p>Repite mientras la condición sea verdadera. El contador se crea fuera y hay que aumentarlo dentro; si
+                    se olvida <code class="bt">j++</code>, el bucle no termina nunca.</p>
+                <p>Este ejemplo se ha añadido: el script menciona <code class="bt">while</code>, pero no lo incluye.
+                    Muestra en la consola <code class="bt">Ciudad: Madrid</code>, <code
+                        class="bt">Ciudad: Barcelona</code>, etc.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>// Bucle while
+let j = 0;
+while (j &lt; ciudades.length) {
+    console.log(`Ciudad: ${ciudades[j]}`);
+    j++;
+}</code></pre>
+                    <div class="fence">```</div>
+                </div>
+            </div>
+        </section>
+        <section id="for-of" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">4. Bucle <code class="bt">for...of</code></h2>
+                <p>En cada vuelta, <code class="bt">ciudad</code> contiene directamente el valor. Es más limpio cuando
+                    no hace falta el índice.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>// for...of
+for (const ciudad of ciudades) {
+    console.log(`Ciudad: ${ciudad}`);
+} </code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Ciudad: Madrid</span></div>
+                            <span class="src">script.js:40</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Ciudad: Barcelona</span>
+                            </div><span class="src">script.js:40</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Ciudad: Valencia</span>
+                            </div><span class="src">script.js:40</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Ciudad: Sevilla</span></div>
+                            <span class="src">script.js:40</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Ciudad: Zaragoza</span>
+                            </div><span class="src">script.js:40</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="foreach" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">5. Método <code class="bt">forEach()</code></h2>
+                <p>Ejecuta una función (callback) para cada elemento. La función recibe el valor y, si se quiere, el
+                    índice.</p>
+                <p>Con <code class="bt">indice + 1</code> la lista empieza en 1. Por eso lo que se ve es la posición; el
+                    índice real empieza en 0.</p>
+                <p><code class="bt">forEach()</code> no devuelve un array nuevo: devuelve <code
+                        class="bt">undefined</code>.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>// Método forEach()
+ciudades.forEach((ciudad, indice) =&gt; {
+    console.log(`Índice: ${indice +1}. ${ciudad}`);
+}); </code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 1. Madrid</span>
+                            </div><span class="src">script.js:45</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 2. Barcelona</span>
+                            </div><span class="src">script.js:45</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 3. Valencia</span>
+                            </div><span class="src">script.js:45</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 4. Sevilla</span>
+                            </div><span class="src">script.js:45</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Índice: 5. Zaragoza</span>
+                            </div><span class="src">script.js:45</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="avanzados" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">6. Métodos avanzados de arrays</h2>
+                <p>Permiten transformar, filtrar y buscar datos de forma corta y clara. Reciben una función callback que
+                    se ejecuta para cada elemento.</p>
+                <p>A diferencia de <code class="bt">forEach()</code>, devuelven un array o un valor. Además, <code
+                        class="bt">map()</code>, <code class="bt">filter()</code> y <code class="bt">find()</code> no
+                    modifican el array original.</p>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-striped align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Método</th>
+                                <th>¿Qué hace?</th>
+                                <th>Devuelve</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code class="bt">map()</code></td>
+                                <td>Transforma cada elemento</td>
+                                <td>Un array nuevo de la misma longitud</td>
+                            </tr>
+                            <tr>
+                                <td><code class="bt">filter()</code></td>
+                                <td>Selecciona los que cumplen la condición</td>
+                                <td>Un array nuevo (puede estar vacío)</td>
+                            </tr>
+                            <tr>
+                                <td><code class="bt">find()</code></td>
+                                <td>Busca el primero que cumple la condición</td>
+                                <td>Un elemento o <code class="bt">undefined</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+        <section id="map" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">7. <code class="bt">map()</code>: transformar</h2>
+                <p>Aplica la función a cada elemento y guarda cada resultado en un array nuevo. Aquí calcula el precio
+                    con IVA (21 %) multiplicando por <code class="bt">1.21</code>.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>const precios = [100, 200, 350, 80];
+
+// Queremos calcular el precio con IVA (21%) para cada precio del array
+const preciosConIVA = precios.map((precio) =&gt; precio * 1.21);
+
+console.log(&quot;Precios originales:&quot;, precios); // [100, 200, 350, 80] 
+
+console.log(&quot;Precios con IVA:&quot;, preciosConIVA); // [121, 242, 423.5, 96.8]</code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Precios originales:</span>
+                                <details>
+                                    <summary>(4) [<i class="nu">100</i>, <i class="nu">200</i>, <i class="nu">350</i>,
+                                        <i class="nu">80</i>]</summary>
+                                    <div class="kids">
+                                        <div class="leaf"><i class="ky">0</i>: <i class="nu">100</i></div>
+                                        <div class="leaf"><i class="ky">1</i>: <i class="nu">200</i></div>
+                                        <div class="leaf"><i class="ky">2</i>: <i class="nu">350</i></div>
+                                        <div class="leaf"><i class="ky">3</i>: <i class="nu">80</i></div>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">4</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:96</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Precios con IVA:</span>
+                                <details>
+                                    <summary>(4) [<i class="nu">121</i>, <i class="nu">242</i>, <i class="nu">423.5</i>,
+                                        <i class="nu">96.8</i>]</summary>
+                                    <div class="kids">
+                                        <div class="leaf"><i class="ky">0</i>: <i class="nu">121</i></div>
+                                        <div class="leaf"><i class="ky">1</i>: <i class="nu">242</i></div>
+                                        <div class="leaf"><i class="ky">2</i>: <i class="nu">423.5</i></div>
+                                        <div class="leaf"><i class="ky">3</i>: <i class="nu">96.8</i></div>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">4</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:98</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="map-objetos" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">8. <code class="bt">map()</code> con objetos</h2>
+                <p>Sirve para extraer una sola propiedad de un array de objetos, por ejemplo solo los nombres o solo las
+                    edades.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>// TRANSFORMAR UN ARRAY DE OBJETOS CON MAP()
+const usuarios = [
+    { nombre: &quot;Paula&quot;, edad: 39 },
+    { nombre: &quot;Juan&quot;,  edad: 35 },
+    { nombre: &quot;María&quot;, edad: 30 },
+    { nombre: &quot;Pedro&quot;, edad: 28 },
+];  
+
+const nombresUsuarios = usuarios.map((usuario) =&gt; usuario.nombre);
+
+console.log(&quot;Nombres de usuarios:&quot;, nombresUsuarios); // [&quot;Paula&quot;, &quot;Juan&quot;, &quot;María&quot;, &quot;Pedro&quot;]
+
+console.log(&quot;Edades de usuarios:&quot;, usuarios.map((usuario) =&gt; usuario.edad)); // [39, 35, 30, 28]</code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Nombres de usuarios:</span>
+                                <details>
+                                    <summary>(4) [<i class="st">'Paula'</i>, <i class="st">'Juan'</i>, <i
+                                            class="st">'María'</i>, <i class="st">'Pedro'</i>]</summary>
+                                    <div class="kids">
+                                        <div class="leaf"><i class="ky">0</i>: <i class="st">'Paula'</i></div>
+                                        <div class="leaf"><i class="ky">1</i>: <i class="st">'Juan'</i></div>
+                                        <div class="leaf"><i class="ky">2</i>: <i class="st">'María'</i></div>
+                                        <div class="leaf"><i class="ky">3</i>: <i class="st">'Pedro'</i></div>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">4</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:110</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Edades de usuarios:</span>
+                                <details>
+                                    <summary>(4) [<i class="nu">39</i>, <i class="nu">35</i>, <i class="nu">30</i>, <i
+                                            class="nu">28</i>]</summary>
+                                    <div class="kids">
+                                        <div class="leaf"><i class="ky">0</i>: <i class="nu">39</i></div>
+                                        <div class="leaf"><i class="ky">1</i>: <i class="nu">35</i></div>
+                                        <div class="leaf"><i class="ky">2</i>: <i class="nu">30</i></div>
+                                        <div class="leaf"><i class="ky">3</i>: <i class="nu">28</i></div>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">4</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:112</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="filter" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">9. <code class="bt">filter()</code>: filtrar</h2>
+                <p>El callback devuelve <code class="bt">true</code> o <code class="bt">false</code>. Los elementos que
+                    dan <code class="bt">true</code> pasan al array nuevo. Aquí se quedan las edades mayores o iguales
+                    que 18.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>const edadesLista = [18, 25, 30, 15, 40, 50, 52];
+
+const mayoresDeEdad = edadesLista.filter((edad) =&gt; edad &gt;= 18);
+
+console.log(&quot;Edades originales:&quot;, edadesLista); // [18, 25, 30, 15, 40, 50, 52] 
+
+console.log(&quot;Mayores de edad:&quot;, mayoresDeEdad); // [18, 25, 30, 40, 50, 52]</code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Edades originales:</span>
+                                <details>
+                                    <summary>(7) [<i class="nu">18</i>, <i class="nu">25</i>, <i class="nu">30</i>, <i
+                                            class="nu">15</i>, <i class="nu">40</i>, <i class="nu">50</i>, <i
+                                            class="nu">52</i>]</summary>
+                                    <div class="kids">
+                                        <div class="leaf"><i class="ky">0</i>: <i class="nu">18</i></div>
+                                        <div class="leaf"><i class="ky">1</i>: <i class="nu">25</i></div>
+                                        <div class="leaf"><i class="ky">2</i>: <i class="nu">30</i></div>
+                                        <div class="leaf"><i class="ky">3</i>: <i class="nu">15</i></div>
+                                        <div class="leaf"><i class="ky">4</i>: <i class="nu">40</i></div>
+                                        <div class="leaf"><i class="ky">5</i>: <i class="nu">50</i></div>
+                                        <div class="leaf"><i class="ky">6</i>: <i class="nu">52</i></div>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">7</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:137</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Mayores de edad:</span>
+                                <details>
+                                    <summary>(6) [<i class="nu">18</i>, <i class="nu">25</i>, <i class="nu">30</i>, <i
+                                            class="nu">40</i>, <i class="nu">50</i>, <i class="nu">52</i>]</summary>
+                                    <div class="kids">
+                                        <div class="leaf"><i class="ky">0</i>: <i class="nu">18</i></div>
+                                        <div class="leaf"><i class="ky">1</i>: <i class="nu">25</i></div>
+                                        <div class="leaf"><i class="ky">2</i>: <i class="nu">30</i></div>
+                                        <div class="leaf"><i class="ky">3</i>: <i class="nu">40</i></div>
+                                        <div class="leaf"><i class="ky">4</i>: <i class="nu">50</i></div>
+                                        <div class="leaf"><i class="ky">5</i>: <i class="nu">52</i></div>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">6</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:139</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="filter-objetos" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">10. <code class="bt">filter()</code> con objetos</h2>
+                <p><code class="bt">producto.disponible</code> ya es un booleano, así que sirve como condición. Con
+                    <code class="bt">!</code> se invierte y se obtienen los no disponibles.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>const productos = [
+    { nombre: &quot;Portátil&quot;, precio: 800, disponible: true },
+    { nombre: &quot;Tablet&quot;, precio: 400, disponible: false },
+    { nombre: &quot;Smartphone&quot;, precio: 600, disponible: false },
+    { nombre: &quot;Auriculares&quot;, precio: 45, disponible: true },
+    { nombre: &quot;Monitor&quot;, precio: 200, disponible: true },
+    { nombre: &quot;Teclado&quot;, precio: 50, disponible: false },
+    { nombre: &quot;Ratón&quot;, precio: 30, disponible: true },
+];
+
+const productosDisponibles = productos.filter((producto) =&gt; producto.disponible);
+
+console.log(&quot;Productos disponibles:&quot;, productosDisponibles); 
+// [{ nombre: &quot;Portátil&quot;, precio: 800, disponible: true }, 
+// { nombre: &quot;Auriculares&quot;, precio: 45, disponible: true }, 
+// { nombre: &quot;Monitor&quot;, precio: 200, disponible: true }, 
+// { nombre: &quot;Ratón&quot;, precio: 30, disponible: true }]        
+
+const productosNoDisponibles = productos.filter((producto) =&gt; !producto.disponible);
+
+console.log(&quot;Productos no disponibles:&quot;, productosNoDisponibles);   
+// [{ nombre: &quot;Tablet&quot;, precio: 400, disponible: false }, 
+// { nombre: &quot;Smartphone&quot;, precio: 600, disponible: false }, 
+// { nombre: &quot;Teclado&quot;, precio: 50, disponible: false }]        </code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Productos
+                                    disponibles:</span>
+                                <details>
+                                    <summary>(4) [{<i class="ky">nombre</i>: <i class="st">'Portátil'</i>, <i
+                                            class="ky">precio</i>: <i class="nu">800</i>, <i class="ky">disponible</i>:
+                                        <i class="nu">true</i>}, {<i class="ky">nombre</i>: <i
+                                            class="st">'Auriculares'</i>, <i class="ky">precio</i>: <i
+                                            class="nu">45</i>, <i class="ky">disponible</i>: <i class="nu">true</i>},
+                                        {<i class="ky">nombre</i>: <i class="st">'Monitor'</i>, <i
+                                            class="ky">precio</i>: <i class="nu">200</i>, <i class="ky">disponible</i>:
+                                        <i class="nu">true</i>}, {<i class="ky">nombre</i>: <i class="st">'Ratón'</i>,
+                                        <i class="ky">precio</i>: <i class="nu">30</i>, <i class="ky">disponible</i>: <i
+                                            class="nu">true</i>}]</summary>
+                                    <div class="kids">
+                                        <details>
+                                            <summary><i class="ky">0</i>: {<i class="ky">nombre</i>: <i
+                                                    class="st">'Portátil'</i>, <i class="ky">precio</i>: <i
+                                                    class="nu">800</i>, <i class="ky">disponible</i>: <i
+                                                    class="nu">true</i>}</summary>
+                                            <div class="kids">
+                                                <div class="leaf"><i class="ky">nombre</i>: <i class="st">'Portátil'</i>
+                                                </div>
+                                                <div class="leaf"><i class="ky">precio</i>: <i class="nu">800</i></div>
+                                                <div class="leaf"><i class="ky">disponible</i>: <i class="nu">true</i>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <details>
+                                            <summary><i class="ky">1</i>: {<i class="ky">nombre</i>: <i
+                                                    class="st">'Auriculares'</i>, <i class="ky">precio</i>: <i
+                                                    class="nu">45</i>, <i class="ky">disponible</i>: <i
+                                                    class="nu">true</i>}</summary>
+                                            <div class="kids">
+                                                <div class="leaf"><i class="ky">nombre</i>: <i
+                                                        class="st">'Auriculares'</i></div>
+                                                <div class="leaf"><i class="ky">precio</i>: <i class="nu">45</i></div>
+                                                <div class="leaf"><i class="ky">disponible</i>: <i class="nu">true</i>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <details>
+                                            <summary><i class="ky">2</i>: {<i class="ky">nombre</i>: <i
+                                                    class="st">'Monitor'</i>, <i class="ky">precio</i>: <i
+                                                    class="nu">200</i>, <i class="ky">disponible</i>: <i
+                                                    class="nu">true</i>}</summary>
+                                            <div class="kids">
+                                                <div class="leaf"><i class="ky">nombre</i>: <i class="st">'Monitor'</i>
+                                                </div>
+                                                <div class="leaf"><i class="ky">precio</i>: <i class="nu">200</i></div>
+                                                <div class="leaf"><i class="ky">disponible</i>: <i class="nu">true</i>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <details>
+                                            <summary><i class="ky">3</i>: {<i class="ky">nombre</i>: <i
+                                                    class="st">'Ratón'</i>, <i class="ky">precio</i>: <i
+                                                    class="nu">30</i>, <i class="ky">disponible</i>: <i
+                                                    class="nu">true</i>}</summary>
+                                            <div class="kids">
+                                                <div class="leaf"><i class="ky">nombre</i>: <i class="st">'Ratón'</i>
+                                                </div>
+                                                <div class="leaf"><i class="ky">precio</i>: <i class="nu">30</i></div>
+                                                <div class="leaf"><i class="ky">disponible</i>: <i class="nu">true</i>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">4</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:153</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Productos no
+                                    disponibles:</span>
+                                <details>
+                                    <summary>(3) [{<i class="ky">nombre</i>: <i class="st">'Tablet'</i>, <i
+                                            class="ky">precio</i>: <i class="nu">400</i>, <i class="ky">disponible</i>:
+                                        <i class="nu">false</i>}, {<i class="ky">nombre</i>: <i
+                                            class="st">'Smartphone'</i>, <i class="ky">precio</i>: <i
+                                            class="nu">600</i>, <i class="ky">disponible</i>: <i class="nu">false</i>},
+                                        {<i class="ky">nombre</i>: <i class="st">'Teclado'</i>, <i
+                                            class="ky">precio</i>: <i class="nu">50</i>, <i class="ky">disponible</i>:
+                                        <i class="nu">false</i>}]</summary>
+                                    <div class="kids">
+                                        <details>
+                                            <summary><i class="ky">0</i>: {<i class="ky">nombre</i>: <i
+                                                    class="st">'Tablet'</i>, <i class="ky">precio</i>: <i
+                                                    class="nu">400</i>, <i class="ky">disponible</i>: <i
+                                                    class="nu">false</i>}</summary>
+                                            <div class="kids">
+                                                <div class="leaf"><i class="ky">nombre</i>: <i class="st">'Tablet'</i>
+                                                </div>
+                                                <div class="leaf"><i class="ky">precio</i>: <i class="nu">400</i></div>
+                                                <div class="leaf"><i class="ky">disponible</i>: <i class="nu">false</i>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <details>
+                                            <summary><i class="ky">1</i>: {<i class="ky">nombre</i>: <i
+                                                    class="st">'Smartphone'</i>, <i class="ky">precio</i>: <i
+                                                    class="nu">600</i>, <i class="ky">disponible</i>: <i
+                                                    class="nu">false</i>}</summary>
+                                            <div class="kids">
+                                                <div class="leaf"><i class="ky">nombre</i>: <i
+                                                        class="st">'Smartphone'</i></div>
+                                                <div class="leaf"><i class="ky">precio</i>: <i class="nu">600</i></div>
+                                                <div class="leaf"><i class="ky">disponible</i>: <i class="nu">false</i>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <details>
+                                            <summary><i class="ky">2</i>: {<i class="ky">nombre</i>: <i
+                                                    class="st">'Teclado'</i>, <i class="ky">precio</i>: <i
+                                                    class="nu">50</i>, <i class="ky">disponible</i>: <i
+                                                    class="nu">false</i>}</summary>
+                                            <div class="kids">
+                                                <div class="leaf"><i class="ky">nombre</i>: <i class="st">'Teclado'</i>
+                                                </div>
+                                                <div class="leaf"><i class="ky">precio</i>: <i class="nu">50</i></div>
+                                                <div class="leaf"><i class="ky">disponible</i>: <i class="nu">false</i>
+                                                </div>
+                                            </div>
+                                        </details>
+                                        <div class="leaf"><i class="ky">length</i>: <i class="nu">3</i></div>
+                                    </div>
+                                </details>
+                            </div><span class="src">script.js:161</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="find" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">11. <code class="bt">find()</code>: buscar</h2>
+                <p>Devuelve el primer elemento que cumple la condición y deja de buscar. No devuelve un array.</p>
+                <p>Si ninguno la cumple, devuelve <code class="bt">undefined</code>. Con <code
+                        class="bt">&amp;&amp;</code> deben cumplirse las dos condiciones a la vez.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>const temperaturas = [18, 20, 25, 30, 35, 40];
+
+const temperaturaMuyAlta = temperaturas.find((temp) =&gt; temp &gt; 30);
+console.log(&quot;Temperatura muy alta:&quot;, temperaturaMuyAlta); // 35
+
+const temperaturaMuyBaja = temperaturas.find((temp) =&gt; temp &lt; 15);
+console.log(&quot;Temperatura muy baja:&quot;, temperaturaMuyBaja); // undefined  
+
+const temperaturaMedia = temperaturas.find((temp) =&gt; temp &gt; 18 &amp;&amp; temp &lt;30);
+console.log(&quot;Temperatura Media:&quot;, temperaturaMedia); // 20</code></pre>
+                    <div class="fence">```</div>
+                </div>
+                <div class="dev mb-3">
+                    <div class="tabs"><span>Elements</span><span
+                            class="on">Console</span><span>Sources</span><span>Network</span></div>
+                    <div class="tool"><span>⊘</span><span>top ▾</span><span class="filter">Filter</span><span>Default
+                            levels ▾</span></div>
+                    <div class="logs">
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Temperatura muy alta:</span>
+                                <span><i class="nu">35</i></span></div><span class="src">script.js:189</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Temperatura muy baja:</span>
+                                <span><i class="nl">undefined</i></span></div><span class="src">script.js:192</span>
+                        </div>
+                        <div class="row-log">
+                            <div class="msg d-flex flex-wrap gap-1 align-items-start"><span>Temperatura Media:</span>
+                                <span><i class="nu">20</i></span></div><span class="src">script.js:195</span>
+                        </div>
+                        <div class="prompt">›<span class="cur"></span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="encadenar" class="card mb-4">
+            <div class="card-body">
+                <h2 class="h4">12. Encadenar métodos</h2>
+                <p>Como <code class="bt">filter()</code> y <code class="bt">map()</code> devuelven arrays, se pueden
+                    escribir uno detrás de otro. Este ejemplo es añadido y usa el array <code
+                        class="bt">productos</code>: primero filtra los disponibles y después saca sus nombres.</p>
+                <div class="code">
+                    <div class="fence">```javascript</div>
+                    <pre><code>const nombresDisponibles = productos
+    .filter((producto) =&gt; producto.disponible)
+    .map((producto) =&gt; producto.nombre);
+
+console.log(nombresDisponibles);
+// [&#x27;Portátil&#x27;, &#x27;Auriculares&#x27;, &#x27;Monitor&#x27;, &#x27;Ratón&#x27;]</code></pre>
+                    <div class="fence">```</div>
+                </div>
+            </div>
+        </section>
+        <section id="demo" class="card mb-4 border-warning">
+            <div class="card-body">
+                <h2 class="h4">13. Pruébalo: JavaScript dentro del HTML</h2>
+                <p>Añade un precio y mira cómo cambian los resultados de <code class="bt">map()</code>, <code
+                        class="bt">filter()</code> y <code class="bt">find()</code>. El código de este ejemplo va dentro
+                    del propio HTML, justo antes de <code class="bt">&lt;/body&gt;</code>, así que no hay que tocar
+                    <code class="bt">script.js</code>.</p>
+                <div class="bg-dark text-white border rounded p-3 mb-3">
+                    <form id="formulario" class="input-group">
+                        <input type="number" id="precio" class="form-control" min="0" step="0.01"
+                            placeholder="Escribe un precio" aria-label="Precio" required>
+                        <button type="submit" class="btn btn-primary">Añadir precio</button>
+                    </form>
+                    <div id="resultado" class="mt-3" aria-live="polite"></div>
+                </div>
+                
+            </div>
+        </section>
+    </main>
+    <script>
+        (() => {
+            const lista = [50, 120];
+            const formulario = document.getElementById("formulario");
+            const campo = document.getElementById("precio");
+            const resultado = document.getElementById("resultado");
+
+            function mostrar() {
+                const conIVA = lista.map((p) => (p * 1.21).toFixed(2));
+                const caros = lista.filter((p) => p >= 100);
+                const primero = lista.find((p) => p > 200);
+
+                resultado.innerText =
+                    `Precios: ${lista.join(" · ")}\n` +
+                    `map() con IVA: ${conIVA.join(" · ")}\n` +
+                    `filter() de 100 o más: ${caros.join(" · ") || "ninguno"}\n` +
+                    `find() mayor que 200: ${primero ?? "undefined"}`;
+            }
+
+            formulario.addEventListener("submit", (evento) => {
+                evento.preventDefault(); // Evita que la página se recargue
+                lista.push(Number(campo.value));
+                mostrar();
+                campo.value = "";
+                campo.focus();
+            });
+
+            mostrar();
+        })();
+    </script>
+</body>
+
+</html>
